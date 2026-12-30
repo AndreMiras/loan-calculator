@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { fab } from "@fortawesome/free-brands-svg-icons";
 import { fas } from "@fortawesome/free-solid-svg-icons";
+import packageInfo from "../package.json";
 import Header from "./components/Header";
 import LoanChart from "./components/LoanChart";
 import LoanForm from "./components/LoanForm";
@@ -55,6 +56,9 @@ const App = (): JSX.Element => {
           </Col>
         </Row>
       </Container>
+      <footer className="my-3 text-center text-muted">
+        <small>Version {packageInfo.version}</small>
+      </footer>
     </div>
   );
 };

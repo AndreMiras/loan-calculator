@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import packageInfo from "../package.json";
 import App from "./App";
 
 /*
@@ -18,4 +19,11 @@ test("renders home link", () => {
   render(<App />);
   const elements = screen.getAllByText("Loan Calculator");
   expect(elements.length).toBeGreaterThanOrEqual(1);
+});
+
+test("shows the package version in the footer", () => {
+  render(<App />);
+  expect(screen.getByRole("contentinfo")).toHaveTextContent(
+    `Version ${packageInfo.version}`
+  );
 });
